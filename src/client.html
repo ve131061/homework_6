@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в чат</title>
+    <script type="text/javascript" src="client.js"></script>
+</head>
+<body class="bg-gray-100 flex flex-col items-center justify-center min-h-screen p-4" onload="Init()">
+<h1 class="text-3xl font-bold mb-6">Подписаться на канал</h1>
+
+
+    <label type="text" name="username"
+           class="w-full p-2 border border-gray-300 rounded-lg mt-2 focus:ring-2 focus:ring-blue-500">
+
+    <label class="block text-gray-700 mt-4">Введите Ваш ID:</label>
+    <input type="number" id="user_id" required min="1"
+           class="p-2 border border-gray-300 rounded-lg mt-2 focus:ring-2 focus:ring-blue-500">
+    <label class="block text-gray-700 mt-4">Введите имя канала:</label>
+    <input type="number" id="channel_id" required min="1"
+           class="p-2 border border-gray-300 rounded-lg mt-2 focus:ring-2 focus:ring-blue-500">
+    <button  class="bg-blue-500 text-white px-4 py-2 rounded-lg mt-4 hover:bg-blue-600" onclick="Connect()">Подписаться на канал
+    </button>
+    <label type="text" id ="statuslbl" hidden> </label>
+<h1 id = "chathdr" hidden class="text-2xl font-bold mb-4">Канал {{ channel_id }}</h1>
+
+<!-- Скрытый элемент для хранения данных комнаты -->
+<div id="room-data"
+     data-room-id="{{ room_id }}"
+     data-username="{{ username }}"
+     data-user-id="{{ user_id }}"
+     class="hidden">
+</div>
+
+<!-- Область сообщений -->
+<div id="messages"
+     class="w-full max-w-lg h-96 overflow-y-auto border border-gray-300 bg-white p-4 rounded-lg shadow-md">
+</div>
+
+<!-- Поле ввода и кнопка -->
+<div class="flex mt-4 w-full max-w-lg">
+    <input id="messageInput" hidden
+           type="text"
+           placeholder="Введите сообщение"
+           class="flex-1 p-2 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+    <button id="sendbtn" onclick="SendMessage()" hidden disabled
+            class="bg-blue-500 text-white px-4 py-2 rounded-r-lg hover:bg-blue-600">Отправить
+    </button>
+</div>
+<script type="text/javascript" src="client.js"></script>
+</body>
+</html>
